@@ -3,100 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f6fb">
-  <title>Personal Profile</title>
+  <meta name="theme-color" content="#071326">
+  <title>Housna Fathi | Software Engineer</title>
   <style>
-    :root {
-      color-scheme: light;
-      --page: #f4f6fb;
-      --surface: #fff;
-      --text: #172033;
-      --muted: #68738a;
-      --line: #e6eaf2;
-      --accent: #6658e8;
-      --accent-soft: #f0efff;
-      --shadow: 0 24px 70px rgba(35, 43, 76, .12);
-    }
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --page: #10131d;
-      --surface: #191e2b;
-      --text: #f0f2fa;
-      --muted: #a2abc0;
-      --line: #2b3243;
-      --accent: #aaa0ff;
-      --accent-soft: #2a2746;
-      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
-    }
-    * { box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 28px 18px;
-      background: var(--page);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background .25s ease, color .25s ease;
-    }
-    .profile { width: min(100%, 460px); }
-    .topbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
-    .theme-toggle {
-      display: inline-flex; align-items: center; gap: 9px;
-      border: 1px solid var(--line); border-radius: 999px;
-      padding: 9px 13px; background: var(--surface); color: var(--text);
-      font: inherit; font-size: .84rem; font-weight: 650; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(30, 40, 70, .04);
-    }
-    .theme-toggle:hover { border-color: var(--accent); }
-    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .card {
-      overflow: hidden; border: 1px solid var(--line); border-radius: 24px;
-      background: var(--surface); box-shadow: var(--shadow);
-      transition: background .25s ease, border-color .25s ease;
-    }
-    .banner { height: 118px; background: linear-gradient(125deg, #7770f2, #b7a7ff 58%, #e0c8ff); position: relative; }
-    .banner::after { content: ""; position: absolute; inset: 0; opacity: .28; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 16px 16px; }
-    .content { padding: 0 30px 30px; }
-    .avatar {
-      width: 88px; height: 88px; margin-top: -44px; position: relative; z-index: 1;
-      display: grid; place-items: center; border: 5px solid var(--surface); border-radius: 50%;
-      background: var(--accent-soft); color: var(--accent); font-size: 1.7rem; font-weight: 750;
-      letter-spacing: -.06em;
-    }
-    h1 { margin: 18px 0 5px; font-size: clamp(1.65rem, 6vw, 2rem); letter-spacing: -.045em; line-height: 1.15; }
-    .role { margin: 0; color: var(--muted); font-size: 1rem; }
-    .divider { height: 1px; background: var(--line); margin: 24px 0 20px; }
-    h2 { margin: 0 0 13px; font-size: .77rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
-    .skill { padding: 8px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .88rem; font-weight: 650; }
-    .note { margin: 24px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
-    @media (max-width: 420px) { .content { padding: 0 22px 25px; } .banner { height: 100px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+    :root { color-scheme: light; --page:#edf6ff; --surface:#fff; --text:#101b32; --muted:#4c5d7b; --line:#dce8f4; --accent:#2563c9; --accent-gradient:linear-gradient(120deg,#2785df,#16a9bd 55%,#5b68d8); --action-hover:#d9f4ff; --action-hover-text:#102f57; --pill:#eaf5ff; --shadow:0 28px 80px rgba(16,38,82,.17); }
+    [data-theme="dark"] { color-scheme:dark; --page:#071426; --surface:#0d2037; --text:#e8f6ff; --muted:#a8c4d8; --line:#26445d; --accent:#79d9eb; --accent-gradient:linear-gradient(120deg,#164d7b,#147982 55%,#334d83); --action-hover:#17435a; --action-hover-text:#e8fbff; --pill:#102d43; --shadow:0 30px 90px rgba(0,0,0,.42); }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; display:grid; place-items:center; padding:28px 18px; color:var(--text); background:radial-gradient(ellipse at 50% 0%, #173769 0, transparent 52%),var(--page); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; transition:background .25s,color .25s; }
+    .profile { width:min(100%,470px); }.topbar { display:flex; justify-content:flex-end; margin-bottom:14px; }
+    .theme-toggle { display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--surface);color:var(--text);font:inherit;font-size:.84rem;font-weight:650;cursor:pointer; }
+    .theme-toggle:focus-visible,.action:focus-visible { outline:3px solid var(--accent);outline-offset:3px; }
+    .card { position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:var(--surface);box-shadow:var(--shadow);transition:background .25s,border-color .25s; }
+    .card::before { content:"";position:absolute;inset:0 0 auto;height:155px;background:var(--accent-gradient); }
+    .content { position:relative;padding:28px 32px 32px; }.avatar { width:58px;height:58px;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--accent-gradient) border-box;color:var(--accent);font-size:1.1rem;font-weight:750;letter-spacing:.04em;box-shadow:0 0 0 5px rgba(95,170,230,.12); }
+    h1 { margin:24px 0 10px;font-size:clamp(1.65rem,6vw,2rem);letter-spacing:-.045em;line-height:1.2; }.welcome { margin:0;color:var(--muted);font-size:1rem;line-height:1.65; }.role { margin:18px 0 0;color:var(--accent);font-weight:650; }
+    .divider { height:1px;background:var(--line);margin:25px 0 20px; } h2 { margin:0 0 13px;color:var(--muted);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase; }
+    .skills { display:flex;flex-wrap:wrap;gap:9px; }.skill { display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:var(--pill);color:var(--text);font-size:.88rem;font-weight:650;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+    .skill:hover,.skill:focus-visible { transform:translateY(-3px);border-color:var(--accent);box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 28%,transparent);outline:none; }
+    .skill:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
+    .actions { display:flex;flex-wrap:wrap;gap:10px;margin-top:27px; }.action { flex:1 1 105px;display:flex;justify-content:center;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);color:var(--text);text-decoration:none;font-size:.9rem;font-weight:650;transition:transform .18s,border-color .18s,background-color .18s,color .18s,box-shadow .18s; }.action:hover,.action:focus-visible { transform:translateY(-2px);border-color:var(--accent);background:var(--action-hover);color:var(--action-hover-text);box-shadow:0 6px 18px rgba(58,157,205,.22); }.action:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
+    @media(max-width:420px) { .content { padding:24px 22px 25px; }.action { flex-basis:calc(50% - 6px); }.action:last-child { flex-grow:1; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important; } }
   </style>
 </head>
 <body>
   <main class="profile">
-    <div class="topbar">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
-        <span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Dark mode</span>
-      </button>
-    </div>
+    <div class="topbar"><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Dark mode</span></button></div>
     <article class="card" aria-labelledby="profileName">
-      <div class="banner" aria-hidden="true"></div>
       <div class="content">
-        <div class="avatar" aria-hidden="true">YN</div>
-        <h1 id="profileName">Your Name</h1>
-        <p class="role">Your Professional Role</p>
-        <div class="divider"></div>
-        <h2>Technical skills</h2>
-        <div class="skills" aria-label="Technical skills">
-          <span class="skill">Skill One</span>
-          <span class="skill">Skill Two</span>
-          <span class="skill">Skill Three</span>
-        </div>
-        <p class="note">A short introduction about you can go here. Replace this text with a sentence about your work or interests.</p>
+        <div class="avatar" aria-label="Housna Fathi initials">HF</div>
+        <h1 id="profileName">Hi! I'm Housna Fathi</h1>
+        <p class="welcome">Welcome, Team AveFold, to my personal page.</p>
+        <p class="role">Software Engineer</p>
+        <div class="divider"></div><h2>Technical skills</h2>
+        <div class="skills" aria-label="Technical skills"><span class="skill" tabindex="0">React.js</span><span class="skill" tabindex="0">TypeScript</span><span class="skill" tabindex="0">Next.js</span></div>
+        <nav class="actions" aria-label="Contact and profiles">
+          <a class="action" href="https://www.linkedin.com/in/housna-fathi" target="_blank" rel="noopener noreferrer" aria-label="Visit Housna Fathi on LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67ZM7 8.23a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18.34 18h-2.67v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.08-1.6 2.2V18h-2.67V9.4h2.56v1.17h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.21 1.78 3.21 4.09Z"/></svg> LinkedIn</a>
+          <a class="action" href="https://github.com/housna11/AveFold-Exercice.git" target="_blank" rel="noopener noreferrer" aria-label="Visit Housna Fathi on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.67 2.61 3.73 1.86.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.27-2.6 5.22-5.08 5.49.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg> GitHub</a>
+          <a class="action" href="mailto:housnafathi@gmail.com" aria-label="Email Housna Fathi"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Email</a>
+        </nav>
       </div>
     </article>
   </main>
@@ -105,7 +50,6 @@
     const toggle = document.getElementById('themeToggle');
     const label = document.getElementById('themeLabel');
     const icon = document.getElementById('themeIcon');
-
     function setTheme(theme) {
       const isDark = theme === 'dark';
       root.dataset.theme = theme;
@@ -113,9 +57,8 @@
       toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
       label.textContent = isDark ? 'Light mode' : 'Dark mode';
       icon.textContent = isDark ? '☀' : '☾';
-      document.querySelector('meta[name="theme-color"]').content = isDark ? '#10131d' : '#f4f6fb';
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#071426' : '#edf6ff';
     }
-
     const savedTheme = localStorage.getItem('profile-theme');
     setTheme(savedTheme === 'dark' ? 'dark' : 'light');
     toggle.addEventListener('click', () => {
