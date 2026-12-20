@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Personal Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6fb;
+      --surface: #fff;
+      --text: #172033;
+      --muted: #68738a;
+      --line: #e6eaf2;
+      --accent: #6658e8;
+      --accent-soft: #f0efff;
+      --shadow: 0 24px 70px rgba(35, 43, 76, .12);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10131d;
+      --surface: #191e2b;
+      --text: #f0f2fa;
+      --muted: #a2abc0;
+      --line: #2b3243;
+      --accent: #aaa0ff;
+      --accent-soft: #2a2746;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+    .profile { width: min(100%, 460px); }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 9px 13px; background: var(--surface); color: var(--text);
+      font: inherit; font-size: .84rem; font-weight: 650; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 40, 70, .04);
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .card {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 24px;
+      background: var(--surface); box-shadow: var(--shadow);
+      transition: background .25s ease, border-color .25s ease;
+    }
+    .banner { height: 118px; background: linear-gradient(125deg, #7770f2, #b7a7ff 58%, #e0c8ff); position: relative; }
+    .banner::after { content: ""; position: absolute; inset: 0; opacity: .28; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 16px 16px; }
+    .content { padding: 0 30px 30px; }
+    .avatar {
+      width: 88px; height: 88px; margin-top: -44px; position: relative; z-index: 1;
+      display: grid; place-items: center; border: 5px solid var(--surface); border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent); font-size: 1.7rem; font-weight: 750;
+      letter-spacing: -.06em;
+    }
+    h1 { margin: 18px 0 5px; font-size: clamp(1.65rem, 6vw, 2rem); letter-spacing: -.045em; line-height: 1.15; }
+    .role { margin: 0; color: var(--muted); font-size: 1rem; }
+    .divider { height: 1px; background: var(--line); margin: 24px 0 20px; }
+    h2 { margin: 0 0 13px; font-size: .77rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill { padding: 8px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .88rem; font-weight: 650; }
+    .note { margin: 24px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    @media (max-width: 420px) { .content { padding: 0 22px 25px; } .banner { height: 100px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="profile">
+    <div class="topbar">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Dark mode</span>
+      </button>
+    </div>
+    <article class="card" aria-labelledby="profileName">
+      <div class="banner" aria-hidden="true"></div>
+      <div class="content">
+        <div class="avatar" aria-hidden="true">YN</div>
+        <h1 id="profileName">Your Name</h1>
+        <p class="role">Your Professional Role</p>
+        <div class="divider"></div>
+        <h2>Technical skills</h2>
+        <div class="skills" aria-label="Technical skills">
+          <span class="skill">Skill One</span>
+          <span class="skill">Skill Two</span>
+          <span class="skill">Skill Three</span>
+        </div>
+        <p class="note">A short introduction about you can go here. Replace this text with a sentence about your work or interests.</p>
+      </div>
+    </article>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const label = document.getElementById('themeLabel');
+    const icon = document.getElementById('themeIcon');
+
+    function setTheme(theme) {
+      const isDark = theme === 'dark';
+      root.dataset.theme = theme;
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      label.textContent = isDark ? 'Light mode' : 'Dark mode';
+      icon.textContent = isDark ? '☀' : '☾';
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#10131d' : '#f4f6fb';
+    }
+
+    const savedTheme = localStorage.getItem('profile-theme');
+    setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    toggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      localStorage.setItem('profile-theme', nextTheme);
+    });
+  </script>
+</body>
+</html>
