@@ -1,6 +1,6 @@
 # AveFold Profile Card
 
-![Built with Codex](https://img.shields.io/badge/Built%20with-Codex%20(CSS%20%26%20JS%20in%20index.html)-2563c9?logo=html5&logoColor=white)
+Built with Codex (CSS & JS in index.html).
 
 ## Live Demo
 
